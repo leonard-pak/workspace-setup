@@ -22,11 +22,6 @@
    6. Custom Command Menu - for manager ollama by command call in tray
    7. No overview at start-up - disable Overview by default
 
-## Programs
-
-1. VS Code
-2. Telegram
-
 ## Config bash
 
 1. (Optional) Add new user
