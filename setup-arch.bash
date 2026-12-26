@@ -50,8 +50,8 @@ i_pkg bat
 # Upgrade .zshrc
 {
     echo "source $SCRIPT_DIR/configs/.zshrc"
-    echo "source $SCRIPT_DIR/tools/.aliases"
-    echo "source $SCRIPT_DIR/tools/.aliases-arch"
+    echo "source $SCRIPT_DIR/configs/shell/aliases"
+    echo "source $SCRIPT_DIR/configs/shell/aliases-arch"
 } >> "$HOME"/.zshrc
 
 # Install tmux
