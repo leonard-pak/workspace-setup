@@ -1,7 +1,7 @@
 # Start shell
 [terminal.shell]
 program = "sh"
-args = ["-c", "tmux new-session -A -s $(hostname -s | tr ' ' '_'); exit $?"]
+args = ["-c", "exec tmux new-session -A -s \"$(hostname -s | tr ' ' '_')\""]
 
 # Theme
 [colors.primary]
@@ -80,6 +80,6 @@ blink_timeout = 2
 [cursor.style]
 shape = "Beam"
 blinking = "Always"
-# Other
+
 [scrolling]
 history = 10000

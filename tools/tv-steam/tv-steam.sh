@@ -1,10 +1,15 @@
-#!/bin/bash
-TV_NAME="Mi TV"
+#!/usr/bin/env bash
+set -euo pipefail
 
+tv_name="Mi TV"
+
+# Give the display driver time to expose the connected monitors.
 sleep 5
-
 for edid in /sys/class/drm/card*-*/edid; do
-    if edid-decode "$edid" 2>/dev/null | grep -q "$TV_NAME"; then
+    [[ -r $edid ]] || continue
+    # Some displays provide usable names despite EDID validation errors.
+    details=$(edid-decode "$edid" 2>/dev/null || true)
+    if [[ $details == *"$tv_name"* ]]; then
         exec steam -tenfoot
     fi
 done

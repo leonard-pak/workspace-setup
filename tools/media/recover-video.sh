@@ -3,40 +3,30 @@
 
 set -euo pipefail
 
-if [[ $# -lt 2 || $# -gt 3 ]]; then
-echo "Usage: $0 INPUT_FILE OUTPUT_DIR [NEW_NAME]"
-exit 1
+if (( $# < 2 || $# > 3 )); then
+    printf 'Usage: %s INPUT_FILE OUTPUT_DIR [NEW_NAME]\n' "${0##*/}" >&2
+    exit 2
 fi
 
-INPUT_FILE="$1"
-OUTPUT_DIR="$2"
-NEW_NAME="${3:-}"
+input=$1
+output_dir=$2
+filename=${input##*/}
+name=${3:-${filename%.*}}
 
-if [[ ! -f "$INPUT_FILE" ]]; then
-echo "Error: file not found:"
-echo "  $INPUT_FILE"
-exit 1
+if [[ ! -f $input ]]; then
+    printf 'File not found: %s\n' "$input" >&2
+    exit 1
 fi
 
-mkdir -p "$OUTPUT_DIR"
-
-if [[ -n "$NEW_NAME" ]]; then
-OUTPUT_BASENAME="$NEW_NAME"
-else
-FILENAME="$(basename "$INPUT_FILE")"
-OUTPUT_BASENAME="${FILENAME%.*}"
+mkdir -p -- "$output_dir"
+output="$output_dir/$name.mp4"
+if [[ $input -ef $output ]]; then
+    printf 'Choose an output different from the input.\n' >&2
+    exit 1
 fi
 
-OUTPUT_FILE="${OUTPUT_DIR}/${OUTPUT_BASENAME}.mp4"
-
-echo "----------------------------------------"
-echo "Input : $INPUT_FILE"
-echo "Output: $OUTPUT_FILE"
-echo "----------------------------------------"
-
-ffmpeg -hide_banner -fflags +discardcorrupt+genpts -err_detect ignore_err -i "$INPUT_FILE" -map 0:v? -map 0:a? -c:v libx264 -preset medium -crf 16 -c:a aac -b:a 192k -movflags +faststart -y "$OUTPUT_FILE"
-
-echo
-echo "Done:"
-echo "  $OUTPUT_FILE"
-
+ffmpeg -hide_banner -fflags +discardcorrupt+genpts -err_detect ignore_err \
+    -i "$(realpath -- "$input")" -map '0:v?' -map '0:a?' \
+    -c:v libx264 -preset medium -crf 16 -c:a aac -b:a 192k \
+    -movflags +faststart -y "$(realpath -m -- "$output")"
+printf 'Saved %s\n' "$output"

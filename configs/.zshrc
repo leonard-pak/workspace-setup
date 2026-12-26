@@ -1,9 +1,13 @@
-# EZA
-function eza_chpwd() {
-  eza -l -a --icons
+autoload -Uz add-zsh-hook
+
+eza_chpwd() {
+    eza -la --icons
 }
-chpwd_functions+=(eza_chpwd)
-# THEFUCK
-eval $(thefuck --alias f)
-# BAT
-export MANPAGER="sh -c 'awk '\''{ gsub(/\x1B\[[0-9;]*m/, \"\", \$0); gsub(/.\x08/, \"\", \$0); print }'\'' | bat -p -lman'"
+add-zsh-hook chpwd eza_chpwd
+
+if (( $+commands[thefuck] )); then
+    eval "$(thefuck --alias f)"
+fi
+
+# Remove overstrikes before highlighting man pages.
+export MANPAGER="sh -c 'col -bx | bat -p -lman'"

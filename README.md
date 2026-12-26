@@ -14,15 +14,14 @@
 
 1. Install extension-manager
 2. Install extensions:
-   1. Run and raise - run or focus apps by hotkeys
+   1. Run or Raise - run or focus apps by hotkeys (see configs/shortcuts.conf)
    2. AppIndicator and KStatusNotifierItem Support - system tray
    3. Blur my Shell - customization
-   4. Run or raise - shortcuts (see configs/shortcuts.conf)
-   5. No overview at start-up - disable Overview by default
+   4. No overview at start-up - disable Overview by default
 
-## Config bash
+## Shell setup
 
-1. (Optional) Add new user
+1. (Optional, Debian-based WSL only) Add new user
 
     ```bash
     adduser new-user
@@ -40,5 +39,6 @@
 1. Upgrade *.zshrc*
 1. Install tmux
 1. Install alacritty
+1. Install zsh-syntax-highlighting and flameshot
 
-> or call necessary setup script
+> or run `./setup-arch.bash` from the repo root

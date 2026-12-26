@@ -1,5 +1,5 @@
 [Unit]
-Description=DeepCool Digital
+Description=DeepCool Digital display
 
 [Service]
 ExecStart=/usr/sbin/deepcool-digital-linux

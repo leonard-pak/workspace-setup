@@ -1,7 +1,4 @@
-#!/bin/sh
-
 alias sudo="sudo "
-
 alias v="vim"
 
 alias ga='git add'
@@ -15,4 +12,4 @@ alias ll="eza -l -a --icons=always"
 alias lt="eza -T --icons=always"
 
 alias cat="bat"
-alias ccat="\cat"
+alias ccat='command cat'

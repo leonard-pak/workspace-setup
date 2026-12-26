@@ -1,12 +1,15 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-SCRIPT_PATH=$(readlink -f "$0")
-SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+dir=$(dirname "$(realpath "$0")")
+url=https://github.com/Nortank12/deepcool-digital-linux/releases/latest/download
+binary=$(mktemp)
+trap 'rm -f -- "$binary"' EXIT
 
-sudo wget -P /usr/sbin/ https://github.com/Nortank12/deepcool-digital-linux/releases/latest/download/deepcool-digital-linux
-sudo chmod +x /usr/sbin/deepcool-digital-linux
-sudo cp "$SCRIPT_DIR"/deepcool-digital.service /etc/systemd/system/
-sudo systemctl enable --now deepcool-digital
-
-# For reload need to copy file 'deepcool-digital.service' again
+curl -fsSL "$url/deepcool-digital-linux" -o "$binary"
+test -s "$binary"
+sudo install -m755 "$binary" /usr/sbin/deepcool-digital-linux
+sudo install -m644 "$dir/deepcool-digital.service" /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable deepcool-digital.service
+sudo systemctl restart deepcool-digital.service
