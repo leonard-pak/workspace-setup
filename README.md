@@ -18,9 +18,7 @@
    2. AppIndicator and KStatusNotifierItem Support - system tray
    3. Blur my Shell - customization
    4. Run or raise - shortcuts (see configs/shortcuts.conf)
-   5. Executor - for get information about ollama status in tray
-   6. Custom Command Menu - for manager ollama by command call in tray
-   7. No overview at start-up - disable Overview by default
+   5. No overview at start-up - disable Overview by default
 
 ## Config bash
 
